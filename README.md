@@ -4,11 +4,17 @@
 
 On retry, the lab reuses both saved MCP results. **Zero new tool executions. The invoice stays on hold for human review.** Open the two attempts to compare the validation operation IDs. This protection lasts for one run in the current tab.
 
-[44-second demo video (MP4)](docs/demo.mp4) · [Run locally](#run-locally) · [Benchmark results](docs/RESULTS.md) · [Architecture](docs/ARCHITECTURE.md)
+[Watch real Qwen inference (35 s)](docs/local-qwen.mp4) · [Inspect the measured runs](docs/LOCAL.md) · [Try it locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
 
-[![Offline demo at double speed showing a lost validation reply, two cached tool results and a human review hold](docs/recovery.gif)](docs/demo.mp4)
+## Real model, deliberately lost reply
 
-The preview runs at 2× speed. This independent TypeScript project uses the [public AI Connect SDK](https://github.com/tensorpass/aiconnect) and its [documented wallet and MCP loop](https://tensorpass.app/docs). The video and benchmarks use deterministic offline sessions. Live accounts are opt-in. No provider measurements or genuine wallet recordings ship with the project.
+Qwen3-1.7B ran locally through the [AI Connect SDK](https://github.com/tensorpass/aiconnect). It requested both read-only MCP tools, then requested them again after the injected failure. The validator supplied two arithmetic alternatives. Qwen selected quantity **12**, cited Arabic row **3** and recommended review. The verified retry used the cached results.
+
+**Seven schema-valid reports. Three verified.** The other four failed citation or hypothesis checks, including a clean invoice that was unnecessarily held. [See the measured results and failure analysis](docs/LOCAL.md) or inspect the [raw timing summary](docs/local-run.json). This is a local llama.cpp integration. No AI Wallet or hosted provider was measured.
+
+[![Fresh local model execution with Qwen3 and AI Connect. Click for the video.](docs/local-qwen.gif)](docs/local-qwen.mp4)
+
+The preview is cropped and plays at 2× speed. The video trims model startup. The original [44-second scripted walkthrough](docs/demo.mp4) shows the same recovery mechanism step by step.
 
 ## Run locally
 
@@ -20,7 +26,14 @@ npm ci && npm start
 
 Open [the dev server](http://127.0.0.1:5173) or use the loopback address printed by Vite. Initial installation needs the registry or a warm npm cache. Once installed, **npm start** works offline. Fonts, fixtures, SDK and tools are local. No sign-in, site key or provider key is needed for simulation.
 
+Select **Explore Qwen runs** to inspect all seven saved model observations without downloading a model. For fresh inference, see [local setup and commands](docs/LOCAL.md#reproduce). The optional setup downloads about 1.1 GB of weights plus the runtime. Neither `npm start` nor CI initiates that download.
+
 ## Take the 60-second demo
+
+This interactive guide uses a deterministic session through the real SDK, so anyone can stop at the exact failure point. [Offline benchmark results](docs/RESULTS.md) are separate from model measurements.
+
+[![Scripted recovery walkthrough at double speed](docs/recovery.gif)](docs/demo.mp4)
+
 
 1. **Investigate invoice** runs two read-only MCP tools. The highlighted row shows why a balanced invoice can still be wrong.
 2. **Drop the reply** after the validator saves its result. The demo drops it automatically after 25 seconds if you wait. The invoice stays on hold.
@@ -49,6 +62,9 @@ The minute includes reading, interaction and inspection. The demo waits for you 
 | `npm run bench` | 720 scripted scenario runs and 52 distinct document notes with assertions |
 | `npm run replay` | Repeat the opening disconnect twice and compare logical events |
 | `npm run replay -- dev-03-digit-drop "Lost response" Batched none` | Replay a committed validation whose result was lost |
+| `npm run local` | Run local Qwen on the arithmetic case after the optional model setup |
+| `npm run local -- recovery` | Inject one lost response and retry with real inference |
+| `npm run local:ui` | Enable the local model panel on port 5174 |
 | `npm run build` | Type-check and build static assets |
 | `npm run preview` | Serve the built assets at [127.0.0.1:4173](http://127.0.0.1:4173) |
 | `npm run e2e` | After building, run Playwright in an isolated Chrome profile. Starts preview if necessary. |

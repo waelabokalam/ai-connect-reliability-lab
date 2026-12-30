@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite'
-export default defineConfig({
-  server: { fs: { allow: ['.'] } },
+export default defineConfig(async ({ mode }) => ({
+  plugins: mode === 'local-ai' ? [(await import('./local/plugin.ts')).localInference()] : [],
+
+  server: {
+    fs: { allow: ['.'], deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.review/**'] },
+  },
   build: {
     rolldownOptions: {
       output: {
@@ -16,4 +20,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

@@ -20,7 +20,11 @@ export function Investigation({ run, show }: { run: Run; show: () => void }) {
       <div className="finding-head">
         <span>
           <IconCircleCheck size={16} />{' '}
-          {run.options.session ? 'Wallet investigation' : 'Scripted investigation'}
+          {run.options.provider === 'Local Qwen'
+            ? 'Local model investigation'
+            : run.options.session
+              ? 'Wallet investigation'
+              : 'Scripted investigation'}
         </span>
         <button className="link" onClick={show}>
           JSON <IconChevronRight size={14} />
@@ -41,8 +45,14 @@ export function Diagnostics({ run }: { run: Run }) {
   return (
     <>
       <p>
-        {run.options.provider} · {run.options.session ? 'Wallet clock' : 'Virtual clock'} · SDK
-        observations only. A batch groups requests in one model turn. Tool execution remains serial.
+        {run.options.provider} ·{' '}
+        {run.options.provider === 'Local Qwen'
+          ? 'Local clock'
+          : run.options.session
+            ? 'Wallet clock'
+            : 'Virtual clock'}{' '}
+        · SDK observations only. A batch groups requests in one model turn. Tool execution remains
+        serial.
       </p>
       {run.attempts.map((a) => (
         <section className="attempt" key={a.attempt}>

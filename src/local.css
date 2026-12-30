@@ -1,0 +1,117 @@
+.model-link {
+  color: #21614f;
+  gap: 6px;
+  border-bottom: 1px solid #82ab9c;
+  padding: 5px 0;
+}
+.model-view .model-id,
+.model-actions,
+.model-turn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.model-id {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.model-id span {
+  margin-left: auto;
+  background: #edf1f5;
+  color: #465367;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font: 500 12px var(--mono);
+}
+.model-view label,
+.model-view small {
+  font-size: 12px;
+  color: #586462;
+  font-weight: 500;
+}
+.model-view select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 8px;
+  font-size: 14px;
+  color: #192221;
+  background: white;
+  border: 1px solid #c9d1ce;
+  border-radius: 6px;
+}
+.model-actions {
+  margin-top: 12px;
+  gap: 16px;
+}
+.model-view .measures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0;
+  gap: 8px;
+}
+.model-view .measures b {
+  display: block;
+  font: 500 20px var(--mono);
+}
+.model-result {
+  border-radius: 8px;
+  padding: 13px 15px;
+}
+.model-result.verified {
+  background: #e7f6ef;
+  color: #135944;
+}
+.model-result.rejected {
+  background: #fff1e9;
+  color: #903617;
+}
+.model-result p {
+  margin: 4px 0;
+  color: inherit;
+}
+.model-result bdi {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.model-attempt {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.model-turn {
+  justify-content: space-between;
+  font: 13px var(--mono);
+  margin: 7px 0;
+  color: #465367;
+}
+.model-view details {
+  margin-top: 12px;
+}
+.model-view summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.modal .model-note {
+  font-size: 13px;
+  color: #53635f;
+}
+@media (max-width: 500px) {
+  .model-id span {
+    margin-left: 0;
+  }
+  .model-view .measures b {
+    font-size: 16px;
+  }
+  .model-view select {
+    font-size: 12px;
+  }
+  .model-actions {
+    flex-wrap: wrap;
+  }
+  .model-view .measures small {
+    font-size: 11px;
+  }
+}

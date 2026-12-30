@@ -1,5 +1,5 @@
 import { McpToolSource, type McpFetch } from '@tensorpass/aiconnect'
-import { validate, type Extract, type Verdict } from './invoice.ts'
+import { amount, digits, validate, type Extract, type Verdict } from './invoice.ts'
 export const steps = ['read_invoice', 'validate_invoice'] as const
 export type Step = (typeof steps)[number]
 const catalog = steps.map((name, i) => ({
@@ -37,6 +37,7 @@ export class Ledger {
     return this.id + '/' + name
   }
   readonly results = new Map<Step, Extract | Verdict>()
+  readonly payloads = new Map<Step, string>()
   hits = 0
   executions = 0
   get verdict() {
@@ -48,6 +49,7 @@ export function localMcp(
   ledger: Ledger,
   beforeCall: (name: Step) => Promise<void> = async () => {},
   afterCommit: (name: Step) => void | Promise<void> = () => {},
+  localEvidence = false,
 ) {
   // Streamable HTTP in process. There is no socket or caller-selected destination.
   const serve: McpFetch = async (_url, init) => {
@@ -79,16 +81,30 @@ export function localMcp(
         if (ledger.results.has(name)) ledger.hits++
         else {
           ledger.executions++
-          ledger.results.set(name, name === 'read_invoice' ? input : validate(input))
+          const value = name === 'read_invoice' ? input : validate(input)
+          // The investigator infers disposition from evidence. Never give it the answer.
+          const evidence =
+            'issues' in value
+              ? {
+                  issues: value.issues,
+                  headerOK: value.headerOK,
+                  subtotalOK: value.subtotalOK,
+                  ...(localEvidence ? { alternatives: reconcile(input, value) } : {}),
+                }
+              : localEvidence
+                ? {
+                    rows: value.raw_text.split('\n').map((text, index) => ({
+                      sourceRow: index + 1,
+                      text: digits(text).replaceAll('٬', ''),
+                    })),
+                  }
+                : value
+          const text = JSON.stringify(evidence)
+          ledger.results.set(name, value)
+          ledger.payloads.set(name, text)
           await afterCommit(name)
         }
-        const value = ledger.results.get(name)!
-        // The investigator infers disposition from evidence. Never give it the answer.
-        const evidence =
-          'issues' in value
-            ? { issues: value.issues, headerOK: value.headerOK, subtotalOK: value.subtotalOK }
-            : value
-        return ok({ content: [{ type: 'text', text: JSON.stringify(evidence) }] })
+        return ok({ content: [{ type: 'text', text: ledger.payloads.get(name)! }] })
       }
       default:
         return fail(-32601, 'Method not found')
@@ -98,4 +114,20 @@ export function localMcp(
     fetch: serve,
     announce: false,
   })
+}
+
+// Small models select between two counterfactuals. No label, ranking or disposition.
+export function reconcile(input: Extract, verdict: Verdict) {
+  return verdict.issues
+    .filter((i) => i.code === 'ERR_LINE_TOTAL_MISMATCH')
+    .map((i) => {
+      const line = input.lines[Number(i.path.match(/^lines\[(\d+)\]/)?.[1])]
+      const printed = amount(line.line_total)!
+      return {
+        path: i.path,
+        printedQuantity: amount(line.quantity)!.toString(),
+        quantityIfPriceCorrect: printed.div(amount(line.unit_price)!).toString(),
+        priceIfQuantityCorrect: printed.div(amount(line.quantity)!).toString(),
+      }
+    })
 }

@@ -31,7 +31,12 @@ type Recording = z.infer<typeof recording>
 // Only successful, verified wallet runs can be exported. Project onto a closed,
 // payload-free event format. Never serialize the SDK, raw events or credentials.
 export function capture(run: Run, fixture: string, challenge: string) {
-  if (!run.options.session || run.status !== 'complete' || !run.report)
+  if (
+    run.options.provider === 'Local Qwen' ||
+    !run.options.session ||
+    run.status !== 'complete' ||
+    !run.report
+  )
     throw Error('No verified wallet run')
   return parseRecording({
     version: 1,

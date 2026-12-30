@@ -88,3 +88,32 @@ test('mobile and reduced motion support a timed loss, recovery and exit during c
   await page.clock.fastForward(30000)
   await expect(page.locator('.marked')).toHaveCount(0)
 })
+
+test('saved Qwen observations stay separate from the scripted guide and wallet', async ({
+  page,
+}) => {
+  const external: string[] = []
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url())
+    if (url.origin === 'http://127.0.0.1:4173' && url.pathname !== '/__lab/infer')
+      return route.continue()
+    external.push(url.origin + url.pathname)
+    return route.abort()
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Explore Qwen runs' }).click()
+  const modal = page.getByRole('dialog', { name: 'Local model runs' })
+  await expect(modal).toContainText('Saved run')
+  await expect(modal).toContainText('Attempt 2 · 0 executions · 2 cache hits')
+  await expect(modal).toContainText('45,600 ÷ 3,800 = 12')
+  await expect(modal.getByRole('button', { name: 'Run locally' })).toHaveCount(0)
+  await modal.getByLabel('Experiment').selectOption('arabic')
+  await expect(modal).toContainText('Report rejected')
+  await expect(modal).toContainText('Citation does not support this finding')
+  await expect(modal.getByText('Inspect model JSON')).toHaveCount(0)
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(modal.evaluate((el) => el.scrollWidth <= el.clientWidth)).resolves.toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('Investigate invoice')).toBeVisible()
+  expect(external).toEqual([])
+})

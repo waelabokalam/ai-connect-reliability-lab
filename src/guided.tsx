@@ -57,7 +57,7 @@ function Signal({
 }
 
 // This view owns exactly one offline run. Retries reuse it, restarts discard it.
-export function GuidedDemo({ inspect }: { inspect: (run: Run) => void }) {
+export function GuidedDemo({ inspect, local }: { inspect: (run: Run) => void; local: () => void }) {
   const [run, setRun] = useState<Run>()
   const [, refresh] = useState(0)
   const [remaining, setRemaining] = useState(0)
@@ -274,6 +274,12 @@ export function GuidedDemo({ inspect }: { inspect: (run: Run) => void }) {
                 {label}
                 <Icon size={20} />
               </button>
+              {!run && (
+                <button className="model-link" onClick={local}>
+                  <IconListDetails size={18} />
+                  Explore Qwen runs
+                </button>
+              )}
               {run && !busy && !checkpoint && (
                 <button className="reset-tour" onClick={restart}>
                   <IconRefresh size={16} />

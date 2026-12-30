@@ -4,6 +4,7 @@
 
 ```text
 Scripted scenario  ─┐
+Local Qwen session ─┤
                     ├─  runConversation + createChatGuard
 AI Wallet session  ─┘           │              │
                          SDK turn metrics     McpToolSource
@@ -19,13 +20,17 @@ AI Wallet session  ─┘           │              │
 Saved wallet summary → schema + evidence verification → read-only playback
 ```
 
-The implementation targets the published [@tensorpass/aiconnect](https://github.com/tensorpass/aiconnect) 0.1.27 package. The [official introduction](https://tensorpass.app/docs) describes its account and tool boundaries. The simulator implements the public ProviderSession interface. Both paths use the SDK conversation loop, salted guard envelopes, MCP client and hooks.
+The implementation targets the published [@tensorpass/aiconnect](https://github.com/tensorpass/aiconnect) 0.1.27 package. The [official introduction](https://tensorpass.app/docs) describes its account and tool boundaries. The simulator implements the public ProviderSession interface. All three paths use the SDK conversation loop, salted guard envelopes, MCP client and hooks.
 
 ## Interactive loss at the delivery boundary
 
-The opening demo owns a sequential offline run of `dev-03-digit-drop`. It shares the workbench’s SDK loop, ledger and validator. After the local MCP handler stores the validation result, the optional `beforeLoss` callback suspends delivery until the reviewer drops the reply or the 25-second countdown expires. Only this offline fault has a checkpoint. The in-memory validator can highlight the mismatch while the caller still has no delivered result or report. The diagram shows that distinction.
+The opening demo owns a sequential offline run of `dev-03-digit-drop`. It shares the workbench’s SDK loop, ledger and validator. After the local MCP handler stores the validation result, the optional `beforeLoss` callback suspends delivery until the reviewer drops the reply or the 25-second countdown expires. Only the guided simulation has a manual checkpoint. The in-memory validator can highlight the mismatch while the caller still has no delivered result or report. The diagram shows that distinction.
 
 A dropped reply produces `RESULT_LOST`. The user must explicitly resume the same run. The success view requires a verified report, a human-review decision, a reused validation receipt, two cache hits and zero tool executions on the retry. Attempt durations use the virtual clock and exclude the reader’s pause. Leaving the guide interrupts pending work and discards its ledger. The full lab at `#lab` keeps separate history. Restarting creates a fresh run on the next investigation.
+
+## Local inference
+
+The [local experiment](LOCAL.md) uses the same AI Connect loop with a separate streaming llama.cpp adapter. Its compact prompt receives numbered rows and arithmetic alternatives. The following original tool contract applies to the scripted sessions, wallet and local baseline. Local measurements stay out of wallet exports and routing.
 
 ## What the model contributes
 

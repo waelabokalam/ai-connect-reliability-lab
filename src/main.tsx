@@ -68,9 +68,11 @@ import '@fontsource-variable/ibm-plex-sans'
 import '@fontsource/ibm-plex-mono/400.css'
 import './style.css'
 import { Receipt } from './receipt.tsx'
+import { LocalView } from './local-view.tsx'
 import { GuidedDemo } from './guided.tsx'
 
 const brands = {
+  'Local Qwen': IconTerminal2,
   Sequential: IconLayersLinked,
   Batched: IconArrowsSplit,
   'Tool-first': IconTool,
@@ -509,7 +511,10 @@ function App() {
   if (guided)
     return (
       <>
-        <GuidedDemo inspect={inspect} />
+        <GuidedDemo
+          inspect={inspect}
+          local={() => open({ title: 'Local model runs', body: <LocalView /> })}
+        />
         {panel && <Modal panel={panel} close={() => open(undefined)} />}
       </>
     )

@@ -2,6 +2,7 @@ import { failureCodeOf, GuardStop, type FinishReason } from '@tensorpass/aiconne
 import type { Step } from './mcp.ts'
 
 export const problems = {
+  MODEL_CHANGED: 'Unexpected local model',
   PROVIDER_RATE_LIMIT: 'Account rate limit',
   PROVIDER_UNAVAILABLE: 'Provider unavailable',
   STREAM_INTERRUPTED: 'Disconnected mid-answer',

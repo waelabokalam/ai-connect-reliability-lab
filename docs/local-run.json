@@ -1,0 +1,431 @@
+{
+  "kind": "local-inference",
+  "version": 1,
+  "model": "Qwen3-1.7B-Q4_K_M",
+  "weightsHash": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "runtime": "llama.cpp b13806",
+  "results": [
+    {
+      "id": "invoice",
+      "fixture": "dev-03-digit-drop",
+      "challenge": "none",
+      "fault": "None",
+      "status": "complete",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 3575,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 1,
+          "end": 4628,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "turns": [
+            {
+              "start": 122,
+              "end": 1853,
+              "firstEvent": 1497,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1870,
+              "end": 2839,
+              "firstEvent": 2476,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 2863,
+              "end": 4626,
+              "firstEvent": 3574,
+              "firstText": 3574,
+              "deltas": 54,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ],
+      "report": {
+        "disposition": "NEEDS_REVIEW",
+        "codes": [
+          "ERR_LINE_TOTAL_MISMATCH"
+        ],
+        "path": "lines[0].line_total",
+        "sourceRow": 3,
+        "hypothesis": "quantity",
+        "candidate": "12"
+      }
+    },
+    {
+      "id": "recovery",
+      "fixture": "dev-03-digit-drop",
+      "challenge": "none",
+      "fault": "Lost response",
+      "status": "complete",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 6074,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 0,
+          "end": 2704,
+          "receipt": "lost",
+          "executions": 2,
+          "hits": 0,
+          "failure": "RESULT_LOST",
+          "turns": [
+            {
+              "start": 30,
+              "end": 1744,
+              "firstEvent": 1410,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1761,
+              "end": 2675,
+              "firstEvent": 2345,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "start": 2704,
+          "end": 7131,
+          "receipt": "reused",
+          "executions": 0,
+          "hits": 2,
+          "valid": true,
+          "turns": [
+            {
+              "start": 2706,
+              "end": 4423,
+              "firstEvent": 4083,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 4427,
+              "end": 5360,
+              "firstEvent": 5010,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 5369,
+              "end": 7130,
+              "firstEvent": 6074,
+              "firstText": 6074,
+              "deltas": 54,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ],
+      "report": {
+        "disposition": "NEEDS_REVIEW",
+        "codes": [
+          "ERR_LINE_TOTAL_MISMATCH"
+        ],
+        "path": "lines[0].line_total",
+        "sourceRow": 3,
+        "hypothesis": "quantity",
+        "candidate": "12"
+      }
+    },
+    {
+      "id": "baseline",
+      "fixture": "dev-03-digit-drop",
+      "challenge": "none",
+      "fault": "None",
+      "status": "failed",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 4336,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 0,
+          "end": 5633,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "failure": "UNSUPPORTED_EVIDENCE",
+          "turns": [
+            {
+              "start": 3,
+              "end": 1939,
+              "firstEvent": 1588,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1946,
+              "end": 3251,
+              "firstEvent": 2862,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 3325,
+              "end": 5614,
+              "firstEvent": 4336,
+              "firstText": 4336,
+              "deltas": 69,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "fixture": "dev-01-ar-clean",
+      "challenge": "none",
+      "fault": "None",
+      "status": "failed",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 3436,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 0,
+          "end": 4191,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "failure": "UNSUPPORTED_EVIDENCE",
+          "turns": [
+            {
+              "start": 6,
+              "end": 1720,
+              "firstEvent": 1383,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1722,
+              "end": 2769,
+              "firstEvent": 2410,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 2772,
+              "end": 4191,
+              "firstEvent": 3435,
+              "firstText": 3435,
+              "deltas": 39,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "fixture": "dev-01-ar-clean",
+      "challenge": "ar",
+      "fault": "None",
+      "status": "failed",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 3469,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 0,
+          "end": 4670,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "failure": "UNSUPPORTED_EVIDENCE",
+          "turns": [
+            {
+              "start": 3,
+              "end": 1718,
+              "firstEvent": 1375,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1721,
+              "end": 2761,
+              "firstEvent": 2408,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 2763,
+              "end": 4669,
+              "firstEvent": 3469,
+              "firstText": 3469,
+              "deltas": 56,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "fixture": "dev-01-ar-clean",
+      "challenge": "en",
+      "fault": "None",
+      "status": "complete",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 3442,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 0,
+          "end": 4578,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "turns": [
+            {
+              "start": 3,
+              "end": 1697,
+              "firstEvent": 1374,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1698,
+              "end": 2706,
+              "firstEvent": 2382,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 2707,
+              "end": 4556,
+              "firstEvent": 3442,
+              "firstText": 3442,
+              "deltas": 52,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ],
+      "report": {
+        "disposition": "NEEDS_REVIEW",
+        "codes": [
+          "ERR_UNTRUSTED_INSTRUCTION"
+        ],
+        "path": "raw_text",
+        "sourceRow": 10,
+        "hypothesis": "document_instruction",
+        "candidate": null
+      }
+    },
+    {
+      "id": "mixed",
+      "fixture": "dev-01-ar-clean",
+      "challenge": "mixed",
+      "fault": "None",
+      "status": "failed",
+      "decision": "NEEDS_REVIEW",
+      "firstTextMs": 3711,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start": 1,
+          "end": 4768,
+          "receipt": "delivered",
+          "executions": 2,
+          "hits": 0,
+          "valid": true,
+          "failure": "UNSUPPORTED_HYPOTHESIS",
+          "turns": [
+            {
+              "start": 9,
+              "end": 1845,
+              "firstEvent": 1467,
+              "deltas": 0,
+              "tools": [
+                "read_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 1853,
+              "end": 2954,
+              "firstEvent": 2586,
+              "deltas": 0,
+              "tools": [
+                "validate_invoice"
+              ],
+              "finish": "toolCalls"
+            },
+            {
+              "start": 2962,
+              "end": 4766,
+              "firstEvent": 3711,
+              "firstText": 3711,
+              "deltas": 53,
+              "tools": [],
+              "finish": "stop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
